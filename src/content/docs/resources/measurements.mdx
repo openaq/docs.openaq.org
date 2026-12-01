@@ -45,6 +45,33 @@ The `hours` resource is the hourly average (mean) value of measurements.
 The `days` resource is the daily average (mean), computed from the hourly
 average values from 01:00 to 0:00 in local time.
 
+#### Why the daily averages can differ
+
+`/days` gives each hourly average equal weight. `/measurements/daily` gives
+each original measurement equal weight. The two averages can differ when
+different hours contain different numbers of measurements.
+
+This synthetic PM2.5 example uses measurements from two hours of a local day.
+All values are in µg/m³.
+
+```python
+from statistics import mean
+
+readings_by_hour = [[10, 10, 10], [30]]
+print(mean(value for hour in readings_by_hour for value in hour))  # 15 from /measurements/daily
+print(mean(mean(hour) for hour in readings_by_hour))  # 20 from /days
+```
+
+The archived CPCB readings for PM2.5 sensor `12235610` at Anand Vihar, New
+Delhi, on November 15, 2025 include 86 values over 24 local hours. Averaging
+all readings gives 269.09 µg/m³. Grouping them by the hour ending at each
+clock hour (for example, `00:00 < timestamp <= 01:00`) and averaging the hourly
+means gives 268.03 µg/m³.
+[Source data (compressed CSV)](https://openaq-data-archive.s3.amazonaws.com/records/csv.gz/locationid=235/year=2025/month=11/location-235-20251115.csv.gz)
+
+When comparing endpoint responses, match the local `period` bounds for the
+same sensor and check the [coverage](#coverage) for each result.
+
 ### Years
 
 `https://api.openaq.org/v3/sensors/{sensors_id}/years`
@@ -83,7 +110,8 @@ the selected time range.
 `https://api.openaq.org/v3/sensors/{sensors_id}/hours/daily`
 
 The `daily` aggregator returns the average (mean) value for each day across the
-selected time range.
+selected time range. The input resource determines [how the daily average is
+weighted](#why-the-daily-averages-can-differ).
 
 <Aside type="note">
   A call to the `/v3/sensors/{sensors_id}/hours/daily` is functionally the same
