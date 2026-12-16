@@ -18,8 +18,8 @@
 ### Added
 
  - `order_by` and `sort_order` query parameters added for `/parameters/{parameters_id}/latest` endpoint.
-    provides options for `sensorsId` and `locationsId` for `order_by` and `asc` and `asc`
-    options for `sort_order`. e.g `https://api.openaq.org/v3/parameters/2/latest?order_by=locationsId&sort_order=asc
+    provides options for `sensorsId` and `locationsId` for `order_by` and `asc` and `desc`
+    options for `sort_order`. e.g `https://api.openaq.org/v3/parameters/2/latest?order_by=locationsId&sort_order=asc`
 
 ### Changed
 
