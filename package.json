@@ -17,6 +17,7 @@
   },
   "dependencies": {
     "@astrojs/check": "^0.9.10",
+    "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.4",
     "@astrojs/starlight": "^0.42.0",
     "@plausible-analytics/tracker": "^0.4.5",
@@ -26,6 +27,7 @@
     "astro-robots-txt": "^1.0.0",
     "canvaskit-wasm": "^0.41.1",
     "sharp": "^0.34.5",
+    "starlight-changelogs": "^0.7.2",
     "starlight-openapi": "^0.25.3"
   },
   "devDependencies": {
