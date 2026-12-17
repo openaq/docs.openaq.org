@@ -1,0 +1,44 @@
+
+---
+import Default from '@astrojs/starlight/components/PageTitle.astro'
+import { Aside } from '@astrojs/starlight/components'
+
+const isChangelog = Astro.url.pathname === '/changelog'
+const feedUrl = new URL('changelog/rss.xml', Astro.site).href
+---
+
+<Default><slot /></Default>
+
+{
+  isChangelog && (
+    <details class="changelog-feed">
+      <summary>Follow this changelog with RSS</summary>
+      <p>
+        Subscribe to this changelog with any feed reader (e.g. Feedly, Inoreader, NetNewsWire or
+        Thunderbird) to see new releases as soon as they are published.
+      </p>
+      <p>
+        Feed URL: <code>{feedUrl}</code>
+      </p>
+      <ol>
+        <li>Open your feed reader and choose to add a new feed.</li>
+        <li>Paste the feed URL above. Most readers will also accept <code>https://docs.openaq.org/</code> and find the feed automatically.</li>
+        <li>New releases appear with their date, the changes under Added, Changed and Fixed, and a link back here.</li>
+      </ol>
+    </details>
+  )
+}
+
+<style>
+  .changelog-feed {
+    margin-top: 1rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.5rem;
+    font-size: var(--sl-text-sm);
+  }
+  .changelog-feed summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+</style>

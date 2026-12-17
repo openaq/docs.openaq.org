@@ -43,6 +43,7 @@ export default defineConfig({
 			],
 			components: {
 				Head: "./src/components/Head.astro",
+				PageTitle: "./src/components/PageTitle.astro",
 			},
 			social: [
 				{ icon: "github", label: "GitHub", href: "https://github.com/openaq" },
